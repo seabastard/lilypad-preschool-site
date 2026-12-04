@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Lilypad Pre-School</title>
+  <meta name="description" content="Contact Lilypad Pre-School in Bishop's Waltham to arrange a visit or join the waiting list.">
+  <!-- Prototype only: keeps search engines away. Remove this line at launch. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <p class="proto-bar">Prototype for the committee to review. This is not the live website.</p>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">Lilypad <span>Pre-School</span></span>
+      </a>
+      <p class="header-contact">
+        <a href="tel:07808146785">07808 146785</a>
+        <a href="mailto:preschoollilypad@gmail.com">preschoollilypad@gmail.com</a>
+      </p>
+    </div>
+    <nav class="site-nav" aria-label="Main">
+      <div class="wrap">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="sessions-fees.html">Sessions and fees</a></li>
+          <li><a href="team.html">Our team</a></li>
+          <li><a href="parents.html">Parents</a></li>
+          <li><a href="support-us.html">Support us</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+<section class="page-head">
+      <div class="wrap stack">
+        <h1>Contact us</h1>
+        <p class="lead">To send your child to Lilypad, get in touch to arrange a visit or ask for a waiting list form.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap grid-2">
+        <div class="stack-lg">
+          <div class="stack">
+            <h2>Call or email</h2>
+            <p><strong>Mobile:</strong> <a href="tel:07808146785">07808 146785</a><br>
+            <strong>Landline:</strong> <a href="tel:01489896699">01489 896699</a><br>
+            <strong>Email:</strong> <a href="mailto:preschoollilypad@gmail.com">preschoollilypad@gmail.com</a></p>
+            <p><a href="https://www.lilypadpreschool.co.uk/data/documents/Waiting-List-Form.pdf">Download the waiting list form</a></p>
+          </div>
+          <article class="card card-top">
+            <h3>Lilypad at the School</h3>
+            <address>c/o Bishop's Waltham Infant School<br>Oak Road, Bishop's Waltham<br>Hampshire SO32 1EP</address>
+            <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Bishop%27s+Waltham+Infant+School+SO32+1EP">Open in Google Maps</a></p>
+          </article>
+          <article class="card card-top park">
+            <h3>Lilypad in the Park</h3>
+            <address>Hoe Road Pavilion<br>Hoe Road, Bishop's Waltham<br>Hampshire SO32 1DU</address>
+            <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Hoe+Road+Pavilion+Bishop%27s+Waltham+SO32+1DU">Open in Google Maps</a></p>
+          </article>
+        </div>
+
+        <div class="stack">
+          <h2>Send an enquiry</h2>
+          <p class="todo"><strong>Not connected yet</strong>This form is for layout only. At launch it will email the pre-school through a free form service.</p>
+          <form class="enquiry" id="enquiry">
+            <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+            <div><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+            <div><label for="phone">Phone number (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+            <div>
+              <label for="about">What is your enquiry about?</label>
+              <select id="about" name="about">
+                <option>Arranging a visit</option>
+                <option>Joining the waiting list</option>
+                <option>Fees and funding</option>
+                <option>Volunteering or fundraising</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div><label for="message">Your message</label><textarea id="message" name="message" rows="5" required></textarea></div>
+            <div class="btn-row"><button class="btn" type="submit">Send enquiry</button></div>
+            <p id="form-note" role="status"></p>
+          </form>
+          <script>
+            document.getElementById("enquiry").addEventListener("submit", function (e) {
+              e.preventDefault();
+              document.getElementById("form-note").textContent =
+                "Nothing was sent. This prototype form is not connected yet, so please call or email instead.";
+            });
+          </script>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>Lilypad at the School</h2>
+        <p>c/o Bishop's Waltham Infant School<br>Oak Road, Bishop's Waltham<br>Hampshire SO32 1EP</p>
+      </div>
+      <div>
+        <h2>Lilypad in the Park</h2>
+        <p>Hoe Road Pavilion<br>Hoe Road, Bishop's Waltham<br>Hampshire SO32 1DU</p>
+      </div>
+      <div>
+        <h2>Get in touch</h2>
+        <p><a href="tel:07808146785">07808 146785</a><br>
+        <a href="tel:01489896699">01489 896699</a><br>
+        <a href="mailto:preschoollilypad@gmail.com">preschoollilypad@gmail.com</a></p>
+      </div>
+      <div>
+        <h2>Useful links</h2>
+        <p><a href="https://reports.ofsted.gov.uk/provider/16/EY338740">Our Ofsted page</a><br>
+        <a href="parents.html#policies">Policies</a><br>
+        <a href="support-us.html">Support us</a></p>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <p>Lilypad Pre-School is a registered charity run by a committee of parent and carer volunteers. <span class="todo-inline">Charity number to add</span></p>
+    </div>
+  </footer>
+</body>
+</html>
