@@ -1,0 +1,61 @@
+<!-- title: Contact | description: Contact Lilypad Pre-School in Bishop's Waltham to arrange a visit or join the waiting list. -->
+    <section class="page-head">
+      <div class="wrap stack">
+        <h1>Contact us</h1>
+        <p class="lead">To send your child to Lilypad, get in touch to arrange a visit or ask for a waiting list form.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap grid-2">
+        <div class="stack-lg">
+          <div class="stack">
+            <h2>Call or email</h2>
+            <p><strong>Mobile:</strong> <a href="tel:07808146785">07808 146785</a><br>
+            <strong>Landline:</strong> <a href="tel:01489896699">01489 896699</a><br>
+            <strong>Email:</strong> <a href="mailto:preschoollilypad@gmail.com">preschoollilypad@gmail.com</a></p>
+            <p><a href="https://www.lilypadpreschool.co.uk/data/documents/Waiting-List-Form.pdf">Download the waiting list form</a></p>
+          </div>
+          <article class="card card-top">
+            <h3>Lilypad at the School</h3>
+            <address>c/o Bishop's Waltham Infant School<br>Oak Road, Bishop's Waltham<br>Hampshire SO32 1EP</address>
+            <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Bishop%27s+Waltham+Infant+School+SO32+1EP">Open in Google Maps</a></p>
+          </article>
+          <article class="card card-top park">
+            <h3>Lilypad in the Park</h3>
+            <address>Hoe Road Pavilion<br>Hoe Road, Bishop's Waltham<br>Hampshire SO32 1DU</address>
+            <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Hoe+Road+Pavilion+Bishop%27s+Waltham+SO32+1DU">Open in Google Maps</a></p>
+          </article>
+        </div>
+
+        <div class="stack">
+          <h2>Send an enquiry</h2>
+          <p class="todo"><strong>Not connected yet</strong>This form is for layout only. At launch it will email the pre-school through a free form service.</p>
+          <form class="enquiry" id="enquiry">
+            <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+            <div><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+            <div><label for="phone">Phone number (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+            <div>
+              <label for="about">What is your enquiry about?</label>
+              <select id="about" name="about">
+                <option>Arranging a visit</option>
+                <option>Joining the waiting list</option>
+                <option>Fees and funding</option>
+                <option>Volunteering or fundraising</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div><label for="message">Your message</label><textarea id="message" name="message" rows="5" required></textarea></div>
+            <div class="btn-row"><button class="btn" type="submit">Send enquiry</button></div>
+            <p id="form-note" role="status"></p>
+          </form>
+          <script>
+            document.getElementById("enquiry").addEventListener("submit", function (e) {
+              e.preventDefault();
+              document.getElementById("form-note").textContent =
+                "Nothing was sent. This prototype form is not connected yet, so please call or email instead.";
+            });
+          </script>
+        </div>
+      </div>
+    </section>
