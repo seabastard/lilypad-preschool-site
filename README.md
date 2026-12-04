@@ -25,7 +25,14 @@ Then open `dist/index.html`, or upload the `dist/` folder to any static host.
 
 ## Preview link
 
-`dist/` is published to the `gh-pages` branch, which GitHub Pages serves. To update the preview after a change:
+Every push to `main` rebuilds and publishes the site through GitHub Actions (`.github/workflows/deploy.yml`). It takes about a minute.
 
-    node build.mjs
-    cd dist && git init -q -b gh-pages && git add -A && git commit -qm "Publish" && git push -f <repo url> gh-pages
+## Editing without code
+
+Admins edit through Pages CMS at https://app.pagescms.org. The forms are defined in `.pages.yml` and save into `content/`:
+
+- `content/notice.json`: the notice at the top of the home page
+- `content/fees.json`: fees and uniform prices
+- `content/newsletters.json`: the newsletter list; uploaded PDFs go in `static/documents/`
+
+To make something else editable, move it into a file in `content/`, add a block for it in `build.mjs`, and add a form to `.pages.yml`.

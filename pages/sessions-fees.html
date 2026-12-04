@@ -2,7 +2,7 @@
     <section class="page-head">
       <div class="wrap stack">
         <h1>Sessions and fees</h1>
-        <p class="lead">We offer morning and afternoon sessions at both settings. These fees and opening hours have applied since January 2025.</p>
+        <p class="lead">We offer morning and afternoon sessions at both settings. These fees and opening hours have applied since {{fees_effective}}.</p>
       </div>
     </section>
 
@@ -30,11 +30,7 @@
           <div class="table-scroll">
             <table>
               <tbody>
-                <tr><td>Session</td><td class="num">£25.00</td></tr>
-                <tr><td>Additional session<small>Includes sundries</small></td><td class="num">£30.00</td></tr>
-                <tr><td>Lunch<small>When your child is not staying for a full day</small></td><td class="num">£2.50</td></tr>
-                <tr><td>Sundries, per session<small>A voluntary charge. It does not apply to children with 2-year-old funding.</small></td><td class="num">£2.00</td></tr>
-                <tr><td>Late payment of an invoice</td><td class="num">£5.00 a week</td></tr>
+                {{fees_rows}}
               </tbody>
             </table>
           </div>
@@ -73,10 +69,7 @@
           <div class="table-scroll">
             <table>
               <tbody>
-                <tr><td>Polo shirt</td><td class="num">£10.25</td></tr>
-                <tr><td>Sweatshirt</td><td class="num">£12.00</td></tr>
-                <tr><td>Fleece jacket</td><td class="num">£16.00</td></tr>
-                <tr><td>Book bag</td><td class="num">£7.00</td></tr>
+                {{uniform_rows}}
               </tbody>
             </table>
           </div>

@@ -86,6 +86,10 @@ a:hover { color: var(--lily); }
 .btn-quiet { background: transparent; color: var(--pond); border-color: var(--pond); }
 .btn-quiet:hover { background: var(--pond); border-color: var(--pond); color: #fff; }
 
+/* Notice that admins switch on and off */
+.notice { background: var(--lily-soft); border-bottom: 2px solid var(--lily); padding-block: 0.8rem; }
+.notice strong { color: var(--lily); margin-right: 0.4rem; }
+
 /* Hero */
 .hero { background: var(--water); overflow: hidden; }
 .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: center; padding-block: clamp(2.5rem, 6vw, 4.5rem); }

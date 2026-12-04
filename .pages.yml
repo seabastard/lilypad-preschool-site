@@ -1,0 +1,93 @@
+# Editing screens for Pages CMS (https://app.pagescms.org).
+# Each entry under "content" is one form an admin can fill in.
+# Saving a form commits the matching file in content/, and GitHub rebuilds the site.
+
+media:
+  - name: documents
+    label: Documents
+    input: static/documents
+    output: /documents
+    categories: [document]
+
+content:
+  - name: notice
+    label: Home page notice
+    type: file
+    path: content/notice.json
+    fields:
+      - name: show
+        label: Show the notice
+        type: boolean
+        description: Turn off to hide the notice without deleting it.
+      - name: title
+        label: Heading
+        type: string
+        required: true
+      - name: message
+        label: Message
+        type: text
+        description: Plain text. Keep it to a sentence or two.
+
+  - name: fees
+    label: Fees and uniform
+    type: file
+    path: content/fees.json
+    fields:
+      - name: effective
+        label: Fees apply from
+        type: string
+        description: For example "January 2025".
+      - name: fees
+        label: Fees
+        type: object
+        list: true
+        fields:
+          - name: item
+            label: What it is
+            type: string
+            required: true
+          - name: note
+            label: Small print (optional)
+            type: string
+          - name: price
+            label: Price
+            type: string
+            required: true
+            description: Include the pound sign, for example "£25.00".
+      - name: uniform
+        label: Uniform
+        type: object
+        list: true
+        fields:
+          - name: item
+            label: Item
+            type: string
+            required: true
+          - name: price
+            label: Price
+            type: string
+            required: true
+
+  - name: newsletters
+    label: Newsletters
+    type: file
+    path: content/newsletters.json
+    fields:
+      - name: newsletters
+        label: Newsletters
+        description: Newest first. The order here is the order on the site.
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: file
+            label: PDF
+            type: file
+            options:
+              media: documents
+          - name: link
+            label: Web link (only if there is no PDF to upload)
+            type: string

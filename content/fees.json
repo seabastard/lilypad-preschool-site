@@ -1,0 +1,16 @@
+{
+  "effective": "January 2025",
+  "fees": [
+    { "item": "Session", "note": "", "price": "£25.00" },
+    { "item": "Additional session", "note": "Includes sundries", "price": "£30.00" },
+    { "item": "Lunch", "note": "When your child is not staying for a full day", "price": "£2.50" },
+    { "item": "Sundries, per session", "note": "A voluntary charge. It does not apply to children with 2-year-old funding.", "price": "£2.00" },
+    { "item": "Late payment of an invoice", "note": "", "price": "£5.00 a week" }
+  ],
+  "uniform": [
+    { "item": "Polo shirt", "price": "£10.25" },
+    { "item": "Sweatshirt", "price": "£12.00" },
+    { "item": "Fleece jacket", "price": "£16.00" },
+    { "item": "Book bag", "price": "£7.00" }
+  ]
+}

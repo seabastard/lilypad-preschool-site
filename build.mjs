@@ -109,6 +109,44 @@ ${body}
 `;
 }
 
+// ---- Content that admins edit through Pages CMS (see .pages.yml) ----
+// Pages use {{name}} where one of these blocks should appear.
+
+const data = (name) => JSON.parse(readFileSync(join(root, "content", name + ".json"), "utf8"));
+const esc = (s) =>
+  String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+// Uploaded files are saved as "/documents/x.pdf". Drop the leading slash so the
+// link also works when the site lives in a sub-folder, as it does on the preview.
+const href = (p) => esc(/^https?:/.test(p) ? p : String(p).replace(/^\/+/, ""));
+
+const notice = data("notice");
+const fees = data("fees");
+const newsletters = data("newsletters").newsletters || [];
+
+const BLOCKS = {
+  notice:
+    notice.show && notice.title
+      ? `<aside class="notice" aria-label="Notice"><div class="wrap"><p><strong>${esc(notice.title)}</strong> ${esc(notice.message).replace(/\n/g, "<br>")}</p></div></aside>`
+      : "",
+  fees_effective: esc(fees.effective),
+  fees_rows: (fees.fees || [])
+    .map((f) => `<tr><td>${esc(f.item)}${f.note ? `<small>${esc(f.note)}</small>` : ""}</td><td class="num">${esc(f.price)}</td></tr>`)
+    .join("\n                "),
+  uniform_rows: (fees.uniform || [])
+    .map((u) => `<tr><td>${esc(u.item)}</td><td class="num">${esc(u.price)}</td></tr>`)
+    .join("\n                "),
+  newsletters: newsletters
+    .filter((n) => n.title && (n.file || n.link))
+    .map((n) => `<li><a href="${href(n.file || n.link)}">${esc(n.title)}</a></li>`)
+    .join("\n          "),
+};
+
+const fill = (html) =>
+  html.replace(/\{\{(\w+)\}\}/g, (m, key) => {
+    if (!(key in BLOCKS)) throw new Error(`Unknown block ${m}`);
+    return BLOCKS[key];
+  });
+
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(join(root, "static"), out, { recursive: true });
@@ -121,7 +159,7 @@ for (const file of readdirSync(join(root, "pages")).filter((f) => f.endsWith(".h
     const i = part.indexOf(":");
     if (i > 0) meta[part.slice(0, i).trim()] = part.slice(i + 1).trim();
   }
-  const body = raw.replace(/^<!--[\s\S]*?-->\s*/, "");
+  const body = fill(raw.replace(/^<!--[\s\S]*?-->\s*/, ""));
   writeFileSync(join(out, file), layout(file, meta, body));
   console.log("built", file);
 }
